@@ -41,7 +41,7 @@
   <div class="formula">
     Yd = P32A.Y − P32B.Y<br>
     Zd = P32A.Z − P32B.Z<br>
-    P32C = P32B 的 X/Rx/Ry/Rz + P32A 的 Y/Z<br>
+    P32C = P32B 的 X + P32A 的 Y/Z<br>
     P33C = P33B + Δ（Yd / Zd）<br>
     P33D = P33C 的 Y+30、Z−8
   </div>
@@ -80,11 +80,11 @@
     <div class="rg" id="r33d"></div>
     <button class="btn-copy" onclick="copyAll()">复制结果</button>
   </div>
-  <div class="tip">P32C 的 X/Rx/Ry/Rz 沿用 P32B<br>P33D 的 X/Rx/Ry/Rz 沿用 P33B</div>
+  <div class="tip">只计算 X / Y / Z，姿态角（Rx/Ry/Rz）沿用原点位不变</div>
 </div>
 
 <script>
-const F=['X','Y','Z','Rx','Ry','Rz'];
+const F=['X','Y','Z'];
 
 function build(id){
   document.getElementById(id).innerHTML=F.map(k=>
@@ -118,7 +118,7 @@ function calc(){
   const dy=A.Y-B32.Y;
   const dz=A.Z-B32.Z;
 
-  // ② P32C = P32B 的 X/Rx/Ry/Rz + P32A 的 Y/Z
+  // ② P32C = P32B 的 X + P32A 的 Y/Z
   const C32={...B32, Y:A.Y, Z:A.Z};
 
   // ③ P33C = P33B + Δ
