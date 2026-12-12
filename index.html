@@ -6,111 +6,128 @@
 <title>点位计算器 P32C / P33D</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#f7f8fa;
+    --card:#ffffff;
+    --line:#eceef2;
+    --txt:#1f2937;
+    --sub:#8b95a5;
+    --accent:#4f6ef7;
+    --accent-soft:#eef1fe;
+    --ok:#3d9970;
+    --ok-soft:#eef8f2;
+    --warn:#c2410c;
+  }
   body{
     font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-    background:linear-gradient(160deg,#eef2f7 0%,#e8eef5 100%);
-    min-height:100vh;padding:16px 12px 32px;color:#2d3748;
+    background:var(--bg);
+    min-height:100vh;padding:20px 14px 40px;color:var(--txt);
     -webkit-tap-highlight-color:transparent;
+    line-height:1.5;
   }
-  h2{
-    text-align:center;font-size:19px;font-weight:600;margin:4px 0 18px;
-    background:linear-gradient(90deg,#2563eb,#0891b2);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    letter-spacing:.5px;
+  .wrap{max-width:420px;margin:0 auto}
+  header{text-align:center;margin-bottom:22px}
+  header h2{
+    font-size:17px;font-weight:600;letter-spacing:.3px;color:var(--txt);
   }
+  header p{font-size:11px;color:var(--sub);margin-top:5px;letter-spacing:.5px}
+
   .card{
-    background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;
-    box-shadow:0 2px 12px rgba(30,64,175,.06);
-    border:1px solid rgba(255,255,255,.6);
-    transition:transform .25s ease,box-shadow .25s ease;
+    background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;
+    border:1px solid var(--line);
+    box-shadow:0 1px 2px rgba(16,24,40,.03);
   }
-  .card:active{transform:scale(.995)}
   .card h3{
-    margin:0 0 12px;font-size:14px;font-weight:600;color:#2563eb;
-    display:flex;align-items:center;gap:6px;
+    margin:0 0 12px;font-size:13px;font-weight:600;color:var(--txt);
+    display:flex;align-items:center;gap:8px;
   }
-  .card h3::before{
-    content:'';width:3px;height:14px;border-radius:2px;
-    background:linear-gradient(180deg,#2563eb,#0891b2);
+  .card h3 i{
+    font-style:normal;font-size:10px;color:var(--accent);
+    background:var(--accent-soft);padding:2px 7px;border-radius:20px;
+    font-weight:500;letter-spacing:.3px;
   }
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  .cell label{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:500}
+  .cell label{display:block;font-size:11px;color:var(--sub);margin-bottom:5px;font-weight:500}
   .cell input{
-    width:100%;padding:10px 8px;border:1.5px solid #e2e8f0;border-radius:9px;
-    font-size:15px;text-align:right;background:#f8fafc;color:#1e293b;
-    transition:all .2s ease;
+    width:100%;padding:11px 10px;border:1px solid var(--line);border-radius:10px;
+    font-size:15px;text-align:right;background:#fafbfc;color:var(--txt);
+    transition:border-color .25s,background .25s,box-shadow .25s;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   .cell input:focus{
-    outline:none;border-color:#2563eb;background:#fff;
-    box-shadow:0 0 0 3px rgba(37,99,235,.1);
-    transform:translateY(-1px);
+    outline:none;border-color:var(--accent);background:#fff;
+    box-shadow:0 0 0 3px rgba(79,110,247,.08);
   }
   .const-row{display:flex;gap:10px}
   .const-row .cell{flex:1}
+
+  .btns{display:flex;gap:10px;margin-top:16px}
   button{
-    width:100%;padding:13px;border:none;border-radius:11px;font-size:16px;
-    font-weight:600;margin-top:8px;cursor:pointer;
-    transition:all .2s ease;letter-spacing:1px;
+    flex:1;padding:13px;border:none;border-radius:12px;font-size:15px;
+    font-weight:500;cursor:pointer;transition:transform .2s,opacity .2s,background .2s;
+    letter-spacing:.5px;
   }
-  button:active{transform:scale(.97)}
-  .btn-calc{
-    background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;
-    box-shadow:0 4px 14px rgba(37,99,235,.3);
-  }
-  .btn-calc:hover{box-shadow:0 6px 20px rgba(37,99,235,.4)}
-  .btn-copy{
-    background:#fff;color:#2563eb;border:1.5px solid #2563eb;margin-top:12px;
-  }
-  .btn-copy:hover{background:#eff6ff}
-  .btn-clear{background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0}
+  button:active{transform:scale(.985)}
+  .btn-calc{background:var(--accent);color:#fff}
+  .btn-clear{background:#fff;color:var(--sub);border:1px solid var(--line)}
+
   .delta{
-    background:linear-gradient(135deg,#eff6ff,#ecfeff);border-radius:10px;
-    padding:12px;text-align:center;font-size:15px;margin-bottom:14px;
-    border:1px solid #dbeafe;
+    background:#fafbfc;border-radius:12px;padding:14px;text-align:center;
+    font-size:13px;margin-bottom:14px;border:1px solid var(--line);
+    display:flex;justify-content:center;gap:24px;
   }
+  .delta span{color:var(--sub);font-size:11px;display:block;margin-bottom:3px}
   .delta b{
-    color:#dc2626;font-size:18px;font-family:ui-monospace,Menlo,monospace;
-    padding:0 4px;
+    color:var(--warn);font-size:17px;font-weight:600;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
   .rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
   .rg div{
-    background:#f8fafc;padding:10px;border-radius:9px;text-align:center;
-    border:1px solid #f1f5f9;
+    background:#fafbfc;padding:11px;border-radius:10px;text-align:center;
+    border:1px solid var(--line);
   }
-  .rg span{display:block;font-size:11px;color:#94a3b8;margin-bottom:2px;font-weight:500}
+  .rg span{display:block;font-size:10px;color:var(--sub);margin-bottom:3px;font-weight:500;letter-spacing:.5px}
   .rg b{
-    font-size:15px;color:#059669;font-family:ui-monospace,Menlo,monospace;
-    word-break:break-all;
+    font-size:15px;color:var(--ok);font-weight:600;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all;
   }
-  .final .rg div{background:#f0fdf4;border-color:#dcfce7}
-  .final .rg b{color:#15803d;font-size:16px}
+  .final .rg div{background:var(--ok-soft);border-color:#dcefe4}
+  .final .rg b{color:#2d7a57}
   .hidden{display:none}
-  .tip{font-size:11px;color:#94a3b8;text-align:center;margin-top:10px;line-height:1.7}
+  .tip{font-size:10px;color:var(--sub);text-align:center;margin-top:14px;line-height:1.8}
   .formula{
-    background:linear-gradient(135deg,#fffbeb,#fefce8);border-radius:10px;
-    padding:12px;font-size:11px;color:#a16207;line-height:1.9;
-    border:1px solid #fef3c7;
+    background:#fafbfc;border-radius:12px;padding:14px;font-size:11px;
+    color:var(--sub);line-height:2;border:1px solid var(--line);
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
   }
-  /* 动画 */
+  .btn-copy{
+    width:100%;margin-top:14px;background:#fff;color:var(--accent);
+    border:1px solid var(--accent);padding:12px;
+  }
+
+  /* 柔和动画 */
   @keyframes fadeUp{
-    from{opacity:0;transform:translateY(16px)}
+    from{opacity:0;transform:translateY(10px)}
     to{opacity:1;transform:translateY(0)}
   }
-  @keyframes pop{
-    0%{transform:scale(1)}
-    50%{transform:scale(1.06)}
-    100%{transform:scale(1)}
+  @keyframes softIn{
+    from{opacity:0}
+    to{opacity:1}
   }
-  #out .card{animation:fadeUp .45s ease both}
-  #out .card:nth-child(1){animation-delay:.05s}
-  #out .card:nth-child(2){animation-delay:.15s}
-  #out .card:nth-child(3){animation-delay:.25s}
-  .delta b.flash{animation:pop .4s ease}
+  #out{animation:softIn .5s ease both}
+  #out .card{animation:fadeUp .5s cubic-bezier(.22,.61,.36,1) both}
+  #out .card:nth-child(1){animation-delay:.06s}
+  #out .card:nth-child(2){animation-delay:.14s}
+  #out .card:nth-child(3){animation-delay:.22s}
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<h2>点位计算器 · P32C / P33D</h2>
+<header>
+  <h2>点位计算器</h2>
+  <p>P32C / P33D</p>
+</header>
 
 <div class="card">
   <div class="formula">
@@ -122,9 +139,9 @@
   </div>
 </div>
 
-<div class="card"><h3>P32A（原始）</h3><div class="grid" id="p32a"></div></div>
-<div class="card"><h3>P32B（水平线基准）</h3><div class="grid" id="p32b"></div></div>
-<div class="card"><h3>P33B（掰板后示教）</h3><div class="grid" id="p33b"></div></div>
+<div class="card"><h3>P32A <i>原始</i></h3><div class="grid" id="p32a"></div></div>
+<div class="card"><h3>P32B <i>水平线基准</i></h3><div class="grid" id="p32b"></div></div>
+<div class="card"><h3>P33B <i>掰板后示教</i></h3><div class="grid" id="p33b"></div></div>
 
 <div class="card">
   <h3>P33D 补偿量</h3>
@@ -134,28 +151,35 @@
   </div>
 </div>
 
-<button class="btn-calc" onclick="calc()">计 算</button>
-<button class="btn-clear" onclick="clearAll()">清 空</button>
+<div class="btns">
+  <button class="btn-clear" onclick="clearAll()">清空</button>
+  <button class="btn-calc" onclick="calc()">计算</button>
+</div>
 
 <div id="out" class="hidden">
   <div class="card">
-    <h3>偏移量 Δ（A − B）</h3>
-    <div class="delta">Yd = <b id="dy"></b> Zd = <b id="dz"></b></div>
-    <h3>P33C（中间值 = P33B + Δ）</h3>
+    <h3>偏移量 Δ <i>A − B</i></h3>
+    <div class="delta">
+      <div><span>Yd</span><b id="dy"></b></div>
+      <div><span>Zd</span><b id="dz"></b></div>
+    </div>
+    <h3>P33C <i>中间值</i></h3>
     <div class="rg" id="p33c"></div>
   </div>
 
   <div class="card">
-    <h3>输出 P32C（最终写回）</h3>
+    <h3>P32C <i>最终写回</i></h3>
     <div class="rg" id="r32c"></div>
   </div>
 
   <div class="card final">
-    <h3>输出 P33D（最终）</h3>
+    <h3>P33D <i>最终</i></h3>
     <div class="rg" id="r33d"></div>
     <button class="btn-copy" onclick="copyAll()">复制结果</button>
   </div>
   <div class="tip">只计算 Y / Z，X 及姿态角（Rx/Ry/Rz）沿用原点位不变</div>
+</div>
+
 </div>
 
 <script>
@@ -201,20 +225,14 @@ function calc(){
   R={dy:+dy.toFixed(4), dz:+dz.toFixed(4),
      p32c:fmt(C32), p33c:fmt(C33), p33d:fmt(D33)};
 
-  const dyEl=document.getElementById('dy'), dzEl=document.getElementById('dz');
-  dyEl.textContent=R.dy; dzEl.textContent=R.dz;
-  // 数字跳动反馈
-  [dyEl,dzEl].forEach(el=>{
-    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
-  });
-
+  document.getElementById('dy').textContent=R.dy;
+  document.getElementById('dz').textContent=R.dz;
   show('p33c',R.p33c);
   show('r32c',R.p32c);
   show('r33d',R.p33d);
 
   const out=document.getElementById('out');
   out.classList.remove('hidden');
-  // 重新触发卡片入场动画
   out.querySelectorAll('.card').forEach(c=>{
     c.style.animation='none'; void c.offsetWidth; c.style.animation='';
   });
