@@ -5,54 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>点位计算器 P32C / P33D</title>
 <style>
-  *{box-sizing:border-box}
-  body{font-family:-apple-system,"PingFang SC",sans-serif;background:#f0f2f5;margin:0;padding:12px;color:#333}
-  h2{text-align:center;font-size:18px;margin:8px 0 16px}
-  .card{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-  .card h3{margin:0 0 10px;font-size:15px;color:#1a73e8;border-left:3px solid #1a73e8;padding-left:8px}
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .cell label{display:block;font-size:11px;color:#888;margin-bottom:2px}
-  .cell input{width:100%;padding:7px 6px;border:1px solid #ddd;border-radius:5px;font-size:14px;text-align:right}
-  .cell input:focus{outline:none;border-color:#1a73e8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,#eef2f7 0%,#e8eef5 100%);
+    min-height:100vh;padding:16px 12px 32px;color:#2d3748;
+    -webkit-tap-highlight-color:transparent;
+  }
+  h2{
+    text-align:center;font-size:19px;font-weight:600;margin:4px 0 18px;
+    background:linear-gradient(90deg,#2563eb,#0891b2);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    letter-spacing:.5px;
+  }
+  .card{
+    background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;
+    box-shadow:0 2px 12px rgba(30,64,175,.06);
+    border:1px solid rgba(255,255,255,.6);
+    transition:transform .25s ease,box-shadow .25s ease;
+  }
+  .card:active{transform:scale(.995)}
+  .card h3{
+    margin:0 0 12px;font-size:14px;font-weight:600;color:#2563eb;
+    display:flex;align-items:center;gap:6px;
+  }
+  .card h3::before{
+    content:'';width:3px;height:14px;border-radius:2px;
+    background:linear-gradient(180deg,#2563eb,#0891b2);
+  }
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .cell label{display:block;font-size:11px;color:#94a3b8;margin-bottom:4px;font-weight:500}
+  .cell input{
+    width:100%;padding:10px 8px;border:1.5px solid #e2e8f0;border-radius:9px;
+    font-size:15px;text-align:right;background:#f8fafc;color:#1e293b;
+    transition:all .2s ease;
+  }
+  .cell input:focus{
+    outline:none;border-color:#2563eb;background:#fff;
+    box-shadow:0 0 0 3px rgba(37,99,235,.1);
+    transform:translateY(-1px);
+  }
   .const-row{display:flex;gap:10px}
   .const-row .cell{flex:1}
-  button{width:100%;padding:12px;border:none;border-radius:8px;font-size:16px;margin-top:6px}
-  .btn-calc{background:#1a73e8;color:#fff}
-  .btn-copy{background:#fff;color:#1a73e8;border:1px solid #1a73e8}
-  .btn-clear{background:#fff;color:#999;border:1px solid #ddd}
-  .delta{background:#e8f0fe;border-radius:6px;padding:10px;text-align:center;font-size:15px;margin-bottom:12px}
-  .delta b{color:#d93025;font-size:17px}
-  .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .rg div{background:#f6f8fa;padding:8px;border-radius:5px;text-align:center}
-  .rg span{display:block;font-size:11px;color:#888}
-  .rg b{font-size:14px;color:#188038;word-break:break-all}
-  .final .rg div{background:#e6f4ea}
-  .final .rg b{color:#0d652d;font-size:15px}
+  button{
+    width:100%;padding:13px;border:none;border-radius:11px;font-size:16px;
+    font-weight:600;margin-top:8px;cursor:pointer;
+    transition:all .2s ease;letter-spacing:1px;
+  }
+  button:active{transform:scale(.97)}
+  .btn-calc{
+    background:linear-gradient(135deg,#2563eb,#0891b2);color:#fff;
+    box-shadow:0 4px 14px rgba(37,99,235,.3);
+  }
+  .btn-calc:hover{box-shadow:0 6px 20px rgba(37,99,235,.4)}
+  .btn-copy{
+    background:#fff;color:#2563eb;border:1.5px solid #2563eb;margin-top:12px;
+  }
+  .btn-copy:hover{background:#eff6ff}
+  .btn-clear{background:#f1f5f9;color:#64748b;border:1.5px solid #e2e8f0}
+  .delta{
+    background:linear-gradient(135deg,#eff6ff,#ecfeff);border-radius:10px;
+    padding:12px;text-align:center;font-size:15px;margin-bottom:14px;
+    border:1px solid #dbeafe;
+  }
+  .delta b{
+    color:#dc2626;font-size:18px;font-family:ui-monospace,Menlo,monospace;
+    padding:0 4px;
+  }
+  .rg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .rg div{
+    background:#f8fafc;padding:10px;border-radius:9px;text-align:center;
+    border:1px solid #f1f5f9;
+  }
+  .rg span{display:block;font-size:11px;color:#94a3b8;margin-bottom:2px;font-weight:500}
+  .rg b{
+    font-size:15px;color:#059669;font-family:ui-monospace,Menlo,monospace;
+    word-break:break-all;
+  }
+  .final .rg div{background:#f0fdf4;border-color:#dcfce7}
+  .final .rg b{color:#15803d;font-size:16px}
   .hidden{display:none}
-  .tip{font-size:11px;color:#999;text-align:center;margin-top:8px;line-height:1.6}
-  .formula{background:#fff8e1;border-radius:6px;padding:8px;font-size:11px;color:#7a5c00;line-height:1.7}
+  .tip{font-size:11px;color:#94a3b8;text-align:center;margin-top:10px;line-height:1.7}
+  .formula{
+    background:linear-gradient(135deg,#fffbeb,#fefce8);border-radius:10px;
+    padding:12px;font-size:11px;color:#a16207;line-height:1.9;
+    border:1px solid #fef3c7;
+  }
+  /* 动画 */
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(16px)}
+    to{opacity:1;transform:translateY(0)}
+  }
+  @keyframes pop{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.06)}
+    100%{transform:scale(1)}
+  }
+  #out .card{animation:fadeUp .45s ease both}
+  #out .card:nth-child(1){animation-delay:.05s}
+  #out .card:nth-child(2){animation-delay:.15s}
+  #out .card:nth-child(3){animation-delay:.25s}
+  .delta b.flash{animation:pop .4s ease}
 </style>
 </head>
 <body>
 
-<h2>点位计算器（P32C / P33D）</h2>
+<h2>点位计算器 · P32C / P33D</h2>
 
 <div class="card">
   <div class="formula">
     Yd = P32A.Y − P32B.Y<br>
     Zd = P32A.Z − P32B.Z<br>
-    P32C = P32B 的 X + P32A 的 Y/Z<br>
+    P32C = P32A 的 Y / Z<br>
     P33C = P33B + Δ（Yd / Zd）<br>
     P33D = P33C 的 Y+30、Z−8
   </div>
 </div>
 
-<div class="card"><h3>① P32A（原始）</h3><div class="grid" id="p32a"></div></div>
-<div class="card"><h3>② P32B（水平线基准）</h3><div class="grid" id="p32b"></div></div>
-<div class="card"><h3>③ P33B（掰板后示教）</h3><div class="grid" id="p33b"></div></div>
+<div class="card"><h3>P32A（原始）</h3><div class="grid" id="p32a"></div></div>
+<div class="card"><h3>P32B（水平线基准）</h3><div class="grid" id="p32b"></div></div>
+<div class="card"><h3>P33B（掰板后示教）</h3><div class="grid" id="p33b"></div></div>
 
 <div class="card">
-  <h3>④ P33D 补偿量</h3>
+  <h3>P33D 补偿量</h3>
   <div class="const-row">
     <div class="cell"><label>Y 补偿</label><input type="number" id="offY" value="30" step="any"></div>
     <div class="cell"><label>Z 补偿</label><input type="number" id="offZ" value="-8" step="any"></div>
@@ -65,26 +140,26 @@
 <div id="out" class="hidden">
   <div class="card">
     <h3>偏移量 Δ（A − B）</h3>
-    <div class="delta">Yd = <b id="dy"></b>  Zd = <b id="dz"></b></div>
+    <div class="delta">Yd = <b id="dy"></b> Zd = <b id="dz"></b></div>
     <h3>P33C（中间值 = P33B + Δ）</h3>
     <div class="rg" id="p33c"></div>
   </div>
 
   <div class="card">
-    <h3> 输出 P32C（最终写回）</h3>
+    <h3>输出 P32C（最终写回）</h3>
     <div class="rg" id="r32c"></div>
   </div>
 
   <div class="card final">
-    <h3> 输出 P33D（最终）</h3>
+    <h3>输出 P33D（最终）</h3>
     <div class="rg" id="r33d"></div>
     <button class="btn-copy" onclick="copyAll()">复制结果</button>
   </div>
-  <div class="tip">只计算 X / Y / Z，姿态角（Rx/Ry/Rz）沿用原点位不变</div>
+  <div class="tip">只计算 Y / Z，X 及姿态角（Rx/Ry/Rz）沿用原点位不变</div>
 </div>
 
 <script>
-const F=['X','Y','Z'];
+const F=['Y','Z'];
 
 function build(id){
   document.getElementById(id).innerHTML=F.map(k=>
@@ -114,30 +189,35 @@ function calc(){
   const oy=parseFloat(document.getElementById('offY').value);
   const oz=parseFloat(document.getElementById('offZ').value);
 
-  // ① 偏移量 = A - B（材料口径）
   const dy=A.Y-B32.Y;
   const dz=A.Z-B32.Z;
 
-  // ② P32C = P32B 的 X + P32A 的 Y/Z
-  const C32={...B32, Y:A.Y, Z:A.Z};
-
-  // ③ P33C = P33B + Δ
-  const C33={...B33, Y:B33.Y+dy, Z:B33.Z+dz};
-
-  // ④ P33D = P33C + 补偿
-  const D33={...C33, Y:C33.Y+oy, Z:C33.Z+oz};
+  const C32={Y:A.Y, Z:A.Z};
+  const C33={Y:B33.Y+dy, Z:B33.Z+dz};
+  const D33={Y:C33.Y+oy, Z:C33.Z+oz};
 
   const fmt=o=>Object.fromEntries(F.map(k=>[k,+o[k].toFixed(4)]));
 
   R={dy:+dy.toFixed(4), dz:+dz.toFixed(4),
      p32c:fmt(C32), p33c:fmt(C33), p33d:fmt(D33)};
 
-  document.getElementById('dy').textContent=R.dy;
-  document.getElementById('dz').textContent=R.dz;
+  const dyEl=document.getElementById('dy'), dzEl=document.getElementById('dz');
+  dyEl.textContent=R.dy; dzEl.textContent=R.dz;
+  // 数字跳动反馈
+  [dyEl,dzEl].forEach(el=>{
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  });
+
   show('p33c',R.p33c);
   show('r32c',R.p32c);
   show('r33d',R.p33d);
-  document.getElementById('out').classList.remove('hidden');
+
+  const out=document.getElementById('out');
+  out.classList.remove('hidden');
+  // 重新触发卡片入场动画
+  out.querySelectorAll('.card').forEach(c=>{
+    c.style.animation='none'; void c.offsetWidth; c.style.animation='';
+  });
   window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
 }
 
